@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import type { AllPostsInterface } from "../../../interface/app/all-post.interface";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
@@ -20,73 +19,9 @@ const toolbars: string[] = [
     "redo",
 ];
 
-// STATIC POSTS
-const staticPosts: AllPostsInterface[] = [
-    {
-        _id: "post_001",
-        user: {
-            fullname: "Sarfraj Shaikh",
-            number: "USR001",
-            mobile: "9876543210",
-            profileImg: "https://i.pravatar.cc/150?img=12",
-            createdAt: "2026-10-01T10:00:00.000Z",
-            updatedAt: "2026-10-01T10:00:00.000Z",
-        },
-        content: {
-            image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200",
-            message: "<p>Just completed a new full-stack social media project using React, Node.js, Express and MongoDB.</p>",
-        },
-        likes: 125,
-        dislikes: 3,
-        comments: 24,
-        createdAt: "2026-11-28T10:30:00.000Z",
-        updatedAt: "2026-11-28T10:30:00.000Z",
-    },
-    {
-        _id: "post_002",
-        user: {
-            fullname: "Sarfraj Shaikh",
-            number: "USR001",
-            mobile: "9876543210",
-            profileImg: "https://i.pravatar.cc/150?img=12",
-            createdAt: "2026-10-01T10:00:00.000Z",
-            updatedAt: "2026-10-01T10:00:00.000Z",
-        },
-        content: {
-            image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200",
-            message: "<p>Consistency is the key to becoming a better developer. Keep learning and keep building!</p>",
-        },
-        likes: 89,
-        dislikes: 2,
-        comments: 15,
-        createdAt: "2026-11-27T08:15:00.000Z",
-        updatedAt: "2026-11-27T08:15:00.000Z",
-    },
-    {
-        _id: "post_003",
-        user: {
-            fullname: "Sarfraj Shaikh",
-            number: "USR001",
-            mobile: "9876543210",
-            profileImg: "https://i.pravatar.cc/150?img=12",
-            createdAt: "2026-10-01T10:00:00.000Z",
-            updatedAt: "2026-10-01T10:00:00.000Z",
-        },
-        content: {
-            image: "",
-            message: "<p>Exploring new technologies and working on some exciting ideas. More updates coming soon!</p>",
-        },
-        likes: 56,
-        dislikes: 1,
-        comments: 8,
-        createdAt: "2026-11-26T14:45:00.000Z",
-        updatedAt: "2026-11-26T14:45:00.000Z",
-    },
-];
-
 const MyPosts = () => {
     const [loading, setLoading] = useState(false);
-    const [posts, setPosts] = useState<AllPostsInterface[]>(staticPosts);
+    const [posts, setPosts] = useState<AllPostsInterface[]>([]);
 
     // MODAL STATES
     const [addModalOpen, setAddModalOpen] = useState(false);
