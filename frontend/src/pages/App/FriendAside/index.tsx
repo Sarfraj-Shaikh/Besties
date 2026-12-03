@@ -21,7 +21,7 @@ const FriendsAside = () => {
 
     // ONLINE PEOPLES (ACTIVE USERS)
     const [onlinePeoples, setOnlinePeoples] = useState<OnlinePeopleInterface[]>([]);
-    const [session, setLiveActiveSession] = useState(sessionData)
+    const [setLiveActiveSession] = useState(sessionData)
     const filteredOnlinePeople = onlinePeoples.filter(
         (item) => item._id !== sessionData?._id
     );
