@@ -21,7 +21,6 @@ const FriendsAside = () => {
 
     // ONLINE PEOPLES (ACTIVE USERS)
     const [onlinePeoples, setOnlinePeoples] = useState<OnlinePeopleInterface[]>([]);
-    const [setLiveActiveSession] = useState(sessionData)
     const filteredOnlinePeople = onlinePeoples.filter(
         (item) => item._id !== sessionData?._id
     );
@@ -35,10 +34,9 @@ const FriendsAside = () => {
 
     // GENERATE ACTIVE SESSION + NAVIGATE
     const generateActiveSession = (url: string, user: OnlinePeopleInterface) => {
-        setLiveActiveSession(user)
         navigate(url, {
             state: { user }
-        })
+        });
     };
 
     // FETCH ALL DATA
